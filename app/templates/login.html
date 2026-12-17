@@ -1,0 +1,810 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrar | Agendix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --background: #f8fafc;
+            --text: #172033;
+            --secondary: #64748b;
+            --border: #e8edf4;
+            --radius: 14px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* LADO VISUAL */
+
+        .visual-section {
+            background: linear-gradient(145deg, #1d4ed8, #2563eb 55%, #3b82f6);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 45px 55px;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .visual-section::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -180px;
+            top: 15%;
+        }
+
+        .visual-section::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -100px;
+            top: 25%;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: white;
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-icon i {
+            width: 24px;
+            height: 24px;
+        }
+
+        .brand-name {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1.2px;
+        }
+
+        .brand-name span {
+            color: #bfdbfe;
+        }
+
+        .visual-content {
+            position: relative;
+            z-index: 2;
+            max-width: 510px;
+            margin: auto 0;
+            padding: 60px 0;
+        }
+
+        .visual-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,.13);
+            border: 1px solid rgba(255,255,255,.2);
+            padding: 9px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 28px;
+        }
+
+        .visual-tag i {
+            width: 15px;
+            height: 15px;
+        }
+
+        .visual-content h1 {
+            font-size: clamp(32px, 4vw, 47px);
+            line-height: 1.18;
+            letter-spacing: -2px;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .visual-content h1 span {
+            color: #bfdbfe;
+        }
+
+        .visual-content p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: rgba(255,255,255,.8);
+            max-width: 430px;
+        }
+
+        /* CARD ILUSTRATIVO */
+
+        .preview-card {
+            position: relative;
+            z-index: 2;
+            max-width: 390px;
+            background: rgba(255,255,255,.13);
+            border: 1px solid rgba(255,255,255,.22);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .preview-header strong {
+            font-size: 12px;
+        }
+
+        .preview-header span {
+            font-size: 10px;
+            color: #dbeafe;
+        }
+
+        .preview-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-top: 1px solid rgba(255,255,255,.15);
+        }
+
+        .preview-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,.17);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-icon i {
+            width: 17px;
+        }
+
+        .preview-info {
+            flex: 1;
+        }
+
+        .preview-info strong {
+            display: block;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .preview-info small {
+            font-size: 9px;
+            color: #dbeafe;
+        }
+
+        .preview-status {
+            font-size: 9px;
+            background: rgba(134,239,172,.2);
+            color: #dcfce7;
+            padding: 5px 8px;
+            border-radius: 20px;
+        }
+
+        .visual-footer {
+            position: relative;
+            z-index: 2;
+            font-size: 10px;
+            color: rgba(255,255,255,.65);
+        }
+
+        /* LADO DO LOGIN */
+
+        .form-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 30px;
+            background: white;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .mobile-brand {
+            display: none;
+        }
+
+        .form-heading {
+            margin-bottom: 34px;
+        }
+
+        .form-heading h2 {
+            font-size: 28px;
+            letter-spacing: -1px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            font-size: 12px;
+            color: var(--secondary);
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper > i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 17px;
+            height: 17px;
+            color: #94a3b8;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 48px;
+            padding: 0 45px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+            color: var(--text);
+            transition: .2s;
+            background: #fff;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,.09);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #a1aab8;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toggle-password i {
+            width: 17px;
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 4px 0 25px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--secondary);
+            cursor: pointer;
+        }
+
+        .remember input {
+            accent-color: var(--primary);
+        }
+
+        .forgot {
+            font-size: 11px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .forgot:hover {
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--primary);
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .login-button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 7px 18px rgba(37,99,235,.2);
+        }
+
+        .login-button i {
+            width: 17px;
+        }
+
+        .form-errors {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            border-radius: 9px;
+            padding: 12px;
+            font-size: 11px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .input-error {
+            color: #dc2626;
+            font-size: 10px;
+            margin-top: 7px;
+        }
+
+        .form-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 28px 0;
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        .form-divider::before,
+        .form-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--border);
+        }
+
+        .security-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        .security-info i {
+            width: 14px;
+            height: 14px;
+        }
+
+        .form-footer {
+            margin-top: 55px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        @media(max-width: 900px) {
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .visual-section {
+                display: none;
+            }
+
+            .form-section {
+                min-height: 100vh;
+                padding: 35px 24px;
+            }
+
+            .mobile-brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 55px;
+            }
+
+            .mobile-brand .brand-icon {
+                background: var(--primary);
+                color: white;
+            }
+
+            .mobile-brand .brand-name span {
+                color: var(--primary);
+            }
+        }
+
+        @media(max-width: 480px) {
+            .form-heading h2 {
+                font-size: 25px;
+            }
+
+            .form-section {
+                padding: 25px 22px;
+            }
+
+            .form-footer {
+                margin-top: 40px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- LADO VISUAL -->
+
+    <section class="visual-section">
+
+        <a href="#" class="brand">
+            <div class="brand-icon">
+                <i data-lucide="calendar-check"></i>
+            </div>
+
+            <div class="brand-name">
+                Agendix<span>.</span>
+            </div>
+        </a>
+
+        <div class="visual-content">
+
+            <div class="visual-tag">
+                <i data-lucide="sparkles"></i>
+                GESTÃO INTELIGENTE
+            </div>
+
+            <h1>
+                Sua empresa organizada.
+                <span>Seu tempo valorizado.</span>
+            </h1>
+
+            <p>
+                Gerencie empresas, profissionais, serviços e agendamentos
+                em um só lugar. Mais organização para sua rotina,
+                mais eficiência para o seu negócio.
+            </p>
+
+        </div>
+
+        <div class="preview-card">
+
+            <div class="preview-header">
+                <strong>Resumo de agendamentos</strong>
+                <span>Exemplo ilustrativo</span>
+            </div>
+
+            <div class="preview-item">
+
+                <div class="preview-icon">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+
+                <div class="preview-info">
+                    <strong>Agenda organizada</strong>
+                    <small>Compromissos em um só lugar</small>
+                </div>
+
+                <span class="preview-status">Organizado</span>
+
+            </div>
+
+            <div class="preview-item">
+
+                <div class="preview-icon">
+                    <i data-lucide="users"></i>
+                </div>
+
+                <div class="preview-info">
+                    <strong>Gestão de profissionais</strong>
+                    <small>Equipe e disponibilidade</small>
+                </div>
+
+                <span class="preview-status">Integrado</span>
+
+            </div>
+
+            <div class="preview-item">
+
+                <div class="preview-icon">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                </div>
+
+                <div class="preview-info">
+                    <strong>Controle do negócio</strong>
+                    <small>Informações centralizadas</small>
+                </div>
+
+                <span class="preview-status">Prático</span>
+
+            </div>
+
+        </div>
+
+        <div class="visual-footer">
+            © 2026 Agendix. Todos os direitos reservados.
+        </div>
+
+    </section>
+
+
+    <!-- FORMULÁRIO DE LOGIN -->
+
+    <section class="form-section">
+
+        <div class="login-card">
+
+            <div class="mobile-brand">
+                <div class="brand-icon">
+                    <i data-lucide="calendar-check"></i>
+                </div>
+
+                <div class="brand-name">
+                    Agendix<span>.</span>
+                </div>
+            </div>
+
+            <div class="form-heading">
+
+                <h2>Bem-vindo de volta!</h2>
+
+                <p>
+                    Acesse sua conta para continuar gerenciando
+                    seu negócio com o Agendix.
+                </p>
+
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if form.errors and not form.non_field_errors %}
+                    <div class="form-errors">
+                        Verifique os dados informados e tente novamente.
+                    </div>
+                {% endif %}
+
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                <!-- USUÁRIO -->
+
+                <div class="form-group">
+
+                    <label for="id_username">
+                        Usuário
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i data-lucide="user"></i>
+
+                        <input
+                            type="text"
+                            name="username"
+                            id="id_username"
+                            placeholder="Digite seu usuário"
+                            value="{{ form.username.value|default:'' }}"
+                            autocomplete="username"
+                            required
+                            autofocus
+                        >
+
+                    </div>
+
+                    {% for error in form.username.errors %}
+                        <div class="input-error">{{ error }}</div>
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- SENHA -->
+
+                <div class="form-group">
+
+                    <label for="id_password">
+                        Senha
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i data-lucide="lock-keyhole"></i>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="id_password"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Mostrar senha"
+                        >
+                            <i data-lucide="eye" id="eyeIcon"></i>
+                        </button>
+
+                    </div>
+
+                    {% for error in form.password.errors %}
+                        <div class="input-error">{{ error }}</div>
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- OPÇÕES -->
+
+                <div class="form-options">
+
+                    <label class="remember">
+                        <input type="checkbox" name="remember_me">
+                        Lembrar de mim
+                    </label>
+
+                    <a href="#" class="forgot">
+                        Esqueceu a senha?
+                    </a>
+
+                </div>
+
+
+                <!-- BOTÃO -->
+
+                <button type="submit" class="login-button">
+
+                    Entrar na plataforma
+
+                    <i data-lucide="arrow-right"></i>
+
+                </button>
+
+            </form>
+
+            <div class="form-divider">
+                ACESSO SEGURO
+            </div>
+
+            <div class="security-info">
+                <i data-lucide="shield-check"></i>
+                Seus dados são protegidos.
+            </div>
+
+            <div class="form-footer">
+                © 2026 Agendix · Gestão inteligente de agendamentos
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+    lucide.createIcons();
+
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('id_password');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    togglePassword.addEventListener('click', function() {
+
+        const isPassword = passwordInput.type === 'password';
+
+        passwordInput.type = isPassword ? 'text' : 'password';
+
+        eyeIcon.setAttribute(
+            'data-lucide',
+            isPassword ? 'eye-off' : 'eye'
+        );
+
+        lucide.createIcons();
+
+        togglePassword.setAttribute(
+            'aria-label',
+            isPassword ? 'Ocultar senha' : 'Mostrar senha'
+        );
+
+    });
+
+</script>
+
+</body>
+</html>

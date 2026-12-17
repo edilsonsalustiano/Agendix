@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes da empresa | Agendix{% endblock %}
+{% block breadcrumb %}Detalhes da empresa{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Detalhes da empresa</h1>
+        <p>Visualize as informações cadastradas na plataforma.</p>
+    </div>
+
+    <a href="{% url 'busine_update' object.pk %}" class="btn btn-primary">
+        <i data-lucide="pencil"></i>
+        Editar empresa
+    </a>
+</div>
+
+<div class="card" style="max-width:900px;">
+
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:28px;">
+
+        <div style="width:58px;height:58px;background:var(--primary-light);color:var(--primary);border-radius:14px;display:flex;align-items:center;justify-content:center;">
+            <i data-lucide="building-2" style="width:27px;height:27px;"></i>
+        </div>
+
+        <div>
+            <h2 style="font-size:19px;font-weight:700;">
+                {{ object.name }}
+            </h2>
+
+            <span style="font-size:11px;color:var(--text-secondary);">
+                Cadastro de empresa
+            </span>
+        </div>
+
+        <div style="margin-left:auto;">
+            {% if object.is_active %}
+                <span style="background:#dcfce7;color:#15803d;padding:7px 12px;border-radius:20px;font-size:10px;font-weight:700;">
+                    Ativa
+                </span>
+            {% else %}
+                <span style="background:#fee2e2;color:#b91c1c;padding:7px 12px;border-radius:20px;font-size:10px;font-weight:700;">
+                    Inativa
+                </span>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div style="border-top:1px solid var(--border);padding-top:24px;">
+
+        <h3 class="card-title" style="margin-bottom:20px;">
+            Informações cadastrais
+        </h3>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Nome da empresa</span>
+                <strong>{{ object.name|default:"Não informado" }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>E-mail</span>
+                <strong>{{ object.email|default:"Não informado" }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Telefone</span>
+                <strong>{{ object.phone|default:"Não informado" }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Endereço</span>
+                <strong>{{ object.address|default:"Não informado" }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:30px;border-top:1px solid var(--border);padding-top:20px;">
+
+        <a href="{% url 'busine_list' %}" class="btn"
+           style="background:#f1f5f9;color:#64748b;">
+            Voltar
+        </a>
+
+        <a href="{% url 'busine_update' object.pk %}" class="btn btn-primary">
+            <i data-lucide="pencil"></i>
+            Editar
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .details-grid {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:25px;
+    }
+
+    .detail-item {
+        display:flex;
+        flex-direction:column;
+        gap:8px;
+    }
+
+    .detail-item span {
+        font-size:11px;
+        color:var(--text-secondary);
+    }
+
+    .detail-item strong {
+        font-size:13px;
+        font-weight:600;
+        overflow-wrap:anywhere;
+    }
+
+    @media(max-width:600px) {
+        .details-grid {
+            grid-template-columns:1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    lucide.createIcons();
+</script>
+{% endblock %}
